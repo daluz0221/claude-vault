@@ -30,13 +30,17 @@ There is no test runner configured yet.
 - Page/layout props use the global generated types (e.g. `LayoutProps<"/">`, `PageProps<...>`).
 - Path alias: `@/*` → repo root.
 
-## Design reference: `resources/templates/`
+## skills
+usa siempre /frontend-design para hacer interfaces de usuario
 
-`app/` is still the create-next-app scaffold. The target UI is a standalone React 18 + Babel-in-browser prototype in `resources/templates/` (open `Arcade Vault.html`). It is a **reference to port**, not code to import:
+## Design reference: `references/templates/`
+
+The global theme is already ported: `app/arcade-vault.css` is a 1:1 copy of `styles.css` (inside `@layer components`, `#root` → `.av-app`), fonts load via `next/font` in `app/fonts.ts`, and `app/globals.css` exposes the tokens as Tailwind utilities (`bg-bg-2`, `text-cyan`, `font-pixel`, `border-line`…). `app/layout.tsx` renders the `.av-bg` / `.av-noise` background layers. Reuse the template's class names (`btn`, `card`, `chip`, `cover-*`, `crt`, `modal`…) when porting screens. The screens themselves are not ported yet.
+
+The target UI is a standalone React 18 + Babel-in-browser prototype in `references/templates/` (open `Arcade Vault.html`). It is a **reference to port**, not code to import:
 
 - `app.jsx` — hash-based router with screens: `biblioteca` (game library), `detalle` (game detail), `player` (game player + score submission), `auth` (login), `salon` (hall of fame / leaderboard). User and scores are persisted in `localStorage` (`av_user`, `av_scores`) — placeholders for a real backend.
 - `data.jsx` — mock data: `GAMES` (id, title, short/long description, category, cover class, accent color, best score, plays), `CATS`, `PLAYERS`, seeded score generator.
 - `reproductor.jsx` — the player currently simulates scoring with a timer; real games are not implemented yet.
-- `styles.css` — the retro neon theme: CSS variables (`--bg*`, `--ink*`, `--cyan`, `--magenta`, `--yellow`, `--green`, gold/silver/bronze for rankings), fonts Press Start 2P + JetBrains Mono/Courier Prime, and CSS-drawn game covers (`cover-*` classes). Port these tokens into the Tailwind theme when building real screens.
-
+- `styles.css` — the retro neon theme: CSS variables (`--bg*`, `--ink*`, `--cyan`, `--magenta`, `--yellow`, `--green`, gold/silver/bronze for rankings), fonts Press Start 2P + JetBrains Mono/Courier Prime, and CSS-drawn game covers (`cover-*` classes).
 When porting, map each prototype screen to an App Router route and replace hash routing/`localStorage` with Next.js routing and server-side data.
